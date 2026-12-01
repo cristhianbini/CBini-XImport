@@ -1,0 +1,12 @@
+{
+  "name": "cbini-reference-app",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "description": "Aplicação FICTÍCIA de referência do CBini XImport (benchmark de ponta a ponta). Sem dependências.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  }
+}

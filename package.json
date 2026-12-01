@@ -1,0 +1,56 @@
+{
+  "name": "cbini-ximport",
+  "version": "0.6.1",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "description": "CBini XImport - importa\u00e7\u00e3o, an\u00e1lise, adapta\u00e7\u00e3o e migra\u00e7\u00e3o de sistemas externos para infraestrutura pr\u00f3pria",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --import tsx scripts/dev.ts",
+    "start": "node --disable-warning=ExperimentalWarning scripts/start.ts",
+    "build:app": "npm run typecheck:app && vite build --config app/vite.config.ts",
+    "preview:app": "vite preview --config app/vite.config.ts --port 4173 --host 127.0.0.1 --strictPort",
+    "typecheck": "npm run typecheck:server && npm run typecheck:app && npm run typecheck:ui",
+    "typecheck:server": "tsc --noEmit -p tsconfig.json",
+    "typecheck:app": "tsc --noEmit -p app/tsconfig.json",
+    "test": "node --test --test-concurrency=1 \"tests/**/*.test.ts\"",
+    "test:safe": "node --test \"tests/safe/*.test.ts\"",
+    "test:scan": "node --test \"tests/scan/*.test.ts\"",
+    "test:arch": "node --test \"tests/arch/*.test.ts\"",
+    "test:api": "node --test --test-concurrency=1 \"tests/api/*.test.ts\"",
+    "check": "npm run typecheck && npm test && npm run test:ui && npm run build:app",
+    "backup": "node --disable-warning=ExperimentalWarning scripts/backup.ts",
+    "test:ui": "TSX_TSCONFIG_PATH=app/tsconfig.json node --import tsx --test tests/ui/*.test.tsx",
+    "typecheck:ui": "tsc --noEmit -p tests/ui/tsconfig.json",
+    "admin": "node --disable-warning=ExperimentalWarning scripts/admin.ts"
+  },
+  "dependencies": {
+    "@fastify/helmet": "13.2.0",
+    "@fastify/multipart": "10.1.9",
+    "@fastify/rate-limit": "11.3.0",
+    "@fastify/static": "11.0.0",
+    "fastify": "5.12.8",
+    "jose": "6.2.19",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@radix-ui/react-slot": "1.5.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "clsx": "2.1.1",
+    "lucide-react": "1.84.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.1",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vite": "8.4.0"
+  }
+}

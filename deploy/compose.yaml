@@ -1,0 +1,23 @@
+# CBini XImport — Docker Compose (usado por deploy/install.sh). Projeto: "ximport".
+services:
+  ximport:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    image: cbini/ximport:local
+    restart: unless-stopped
+    env_file: /etc/ximport/ximport.env
+    environment:
+      XIMPORT_HOST: 0.0.0.0        # dentro do container; a publicação abaixo fica restrita ao loopback do host
+      XIMPORT_DATA_DIR: /data
+      XIMPORT_DB_FILE: /data/ximport.db
+      XIMPORT_SNAPSHOTS_DIR: /data/snapshots
+      XIMPORT_UPLOADS_DIR: /data/uploads
+    ports: ["127.0.0.1:8787:8787"]
+    volumes: ["/var/lib/ximport:/data"]
+    read_only: true
+    tmpfs: ["/tmp:size=256m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    cpus: 1.0
+    pids_limit: 256
+    # NUNCA montar /var/run/docker.sock: builds de projetos importados usarão sandbox separado (D5).

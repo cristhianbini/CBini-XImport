@@ -1,0 +1,38 @@
+# Dados operacionais (banco, snapshots de projetos importados, uploads, backups) — NUNCA versionar.
+data/
+backups/
+*.db
+*.db-wal
+*.db-shm
+*.zip
+*.tar
+*.tar.*
+
+# Dependências e artefatos de build
+node_modules/
+app/dist/
+coverage/
+test-results/
+
+# Logs (podem conter URLs e metadados operacionais)
+logs/
+*.log
+
+# Segredos e credenciais
+.env
+.env.*
+!tests/fixtures/**/.env
+!tests/fixtures/**/.env.*
+!deploy/ximport.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Ferramentas locais de IA/IDE (sessões e configurações pessoais)
+.opencode/
+.claude/
+.vscode/
+.idea/

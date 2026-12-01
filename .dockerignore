@@ -1,0 +1,15 @@
+# Nunca enviar dados, segredos ou artefatos locais ao contexto de build.
+data
+backups
+node_modules
+app/dist
+logs
+*.log
+.git
+.opencode
+.claude
+.env
+.env.*
+!deploy/ximport.env.example
+*.db
+*.zip

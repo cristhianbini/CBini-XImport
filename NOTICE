@@ -1,0 +1,20 @@
+CBini XImport
+Copyright 2026 CBini Soluções em TI (https://www.cbini.com.br)
+
+Created by Cristhian Bini — Founder, Creator & Product Owner.
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Built with collaborative AI engineering under human direction: Claude (Anthropic),
+working in the OpenCode development environment, and ChatGPT (OpenAI) as an advisor
+on institutional and strategic proposals. See CONTRIBUTORS.md and PROVENANCE.md.
+
+"CBini", "XImport" and "FreeValue" are names and marks of CBini Soluções em TI.
+The Apache License 2.0 does not grant permission to use them (Section 6), except
+as required for reasonable and customary use in describing the origin of the Work.
+
+Third-party dependencies are not included in this repository; they are installed
+from the npm registry under their own licenses (MIT, ISC, BSD-2/3-Clause, 0BSD,
+BlueOak-1.0.0, Apache-2.0; MPL-2.0 only for build tooling).
+The GitHub mark shown in the user interface is a trademark of GitHub, Inc., used
+only to refer to GitHub.

@@ -1,0 +1,41 @@
+# CI do CBini XImport. GitHub Actions desativado até decisão do operador (docs/release.md).
+# Segurança: token somente leitura; sem pull_request_target (forks nunca recebem segredos nem escrita);
+# actions fixadas por SHA de commit (tag v4.4.0 conferida em 2026-12-01); checkout sem persistir credenciais.
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4.4.0
+        with: { fetch-depth: 0, persist-credentials: false }   # histórico completo para a auditoria de segredos
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4.4.0
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
+      - run: XIMPORT_LOG=silent npm test
+      - run: npm run test:ui
+      - run: npx vite build --config app/vite.config.ts --outDir /tmp/ximport-dist
+      - run: bash -n deploy/*.sh scripts/*.sh
+      - run: node scripts/secrets-audit.ts --history
+  docker:
+    # Valida que a imagem de produção constrói em Linux glibc (o ambiente de desenvolvimento é Alpine/musl).
+    runs-on: ubuntu-24.04
+    needs: check
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4.4.0
+        with: { persist-credentials: false }
+      - run: docker build -f deploy/Dockerfile -t ximport:ci .
+      - run: mkdir -p "$RUNNER_TEMP/data" && sudo chown 1000:1000 "$RUNNER_TEMP/data" && sudo chmod 700 "$RUNNER_TEMP/data"
+      - run: docker run -d --name x -e XIMPORT_AUTH=password -p 127.0.0.1:8787:8787 --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges -v "$RUNNER_TEMP/data:/data" ximport:ci
+      - run: |
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8787/api/health && break; sleep 2; done
+          curl -fsS http://127.0.0.1:8787/api/health | grep -q '"version"' || { docker logs x; exit 1; }
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8787/api/projects)" = "401"   # painel fechado sem sessão
+          sudo test -f "$RUNNER_TEMP/data/bootstrap-token"                                              # token inicial criado
